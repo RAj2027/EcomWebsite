@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - FitCheckCo.</title>
+  <link rel="stylesheet" href="/public/css/home.css">
+  <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="logo">FitCheckCo.</a>
+      
+      <ul class="nav-menu">
+        <li><a href="/shop">Shop <span class="dropdown-icon">▼</span></a></li>
+        <li><a href="/on-sale">On Sale</a></li>
+        <li><a href="#categories-section">New Arrivals</a></li>
+        <li><a href="/brands">Brands</a></li>
+      </ul>
+
+      <div class="search-bar">
+        <i class="ri-search-line search-icon"></i>
+        <input type="text" placeholder="Search for products...">
+      </div>
+
+      <div class="nav-icons">
+        <a href="/views/cart.html" aria-label="Shopping Cart"><i class="ri-shopping-cart-line"></i></a>
+        <a href="/login" aria-label="User Account"><i class="ri-user-line"></i></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1>Find Clothes That Matches Your Style</h1>
+        <p>Browse through our diverse range of meticulously crafted garments, designed to bring out your individuality and cater to your sense of style.</p>
+        
+        <a href="/views/login.html" class="btn-shop">Shop Now</a>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3>200+</h3>
+            <p>International Brands</p>
+          </div>
+          <div class="stat-item">
+            <h3>2,000+</h3>
+            <p>High-Quality Products</p>
+          </div>
+          <div class="stat-item">
+            <h3>30,000+</h3>
+            <p>Happy Customers</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <i class="ri-sparkling-fill sparkle sparkle-1"></i>
+        <i class="ri-sparkling-fill sparkle sparkle-2"></i>
+        <img src="/public/images/products/outfit.png" alt="Fashion Outfit" class="hero-outfit-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands Section -->
+  <section class="brands-section">
+    <div class="brands-wrapper">
+      <div class="brands-container brands-scroll">
+        <div class="brand-logo brand-versace">VERSACE</div>
+        <div class="brand-logo brand-zara">ZARA</div>
+        <div class="brand-logo brand-gucci">GUCCI</div>
+        <div class="brand-logo brand-prada">PRADA</div>
+        <div class="brand-logo brand-calvin">Calvin Klein</div>
+        <!-- Duplicate for seamless loop -->
+        <div class="brand-logo brand-versace">VERSACE</div>
+        <div class="brand-logo brand-zara">ZARA</div>
+        <div class="brand-logo brand-gucci">GUCCI</div>
+        <div class="brand-logo brand-prada">PRADA</div>
+        <div class="brand-logo brand-calvin">Calvin Klein</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Selling Section -->
+  <section class="categories-section" id="categories-section">
+    <div class="section-container">
+      <div class="section-header">
+        <h2>Top Selling</h2>
+      </div>
+
+      <div class="categories-grid" id="productsGrid">
+        <!-- Products will be loaded dynamically -->
+        <div class="loading-message" style="grid-column: 1/-1; text-align: center; padding: 40px; color: #999;">
+          <i class="ri-loader-4-line" style="font-size: 32px; animation: spin 1s linear infinite;"></i>
+          <p>Loading products...</p>
+        </div>
+      </div>
+
+      <div class="view-all-container">
+        <a href="/views/product-list.html" class="btn-view-all">View All</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer with Newsletter -->
+  <footer class="footer">
+    <!-- Newsletter Section -->
+    <div class="footer-newsletter">
+      <div class="newsletter-content">
+        <h2>STAY UPTO DATE ABOUT OUR LATEST OFFERS</h2>
+        <form class="newsletter-form-inline" id="newsletterForm">
+          <div class="email-input-wrapper">
+            <i class="ri-mail-line email-icon"></i>
+            <input type="email" placeholder="Enter your email address" required>
+          </div>
+          <button type="submit" class="btn-subscribe-white">Subscribe to Newsletter</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer Main Content -->
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-section footer-brand">
+          <h3 class="footer-logo">FitCheckCo.</h3>
+          <p>We have clothes that suits your style and which you're proud to wear. From women to men.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="ri-twitter-fill"></i></a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+            <a href="#" class="social-icon" aria-label="GitHub"><i class="ri-github-fill"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4>COMPANY</h4>
+          <ul>
+            <li><a href="/about">About</a></li>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/works">Works</a></li>
+            <li><a href="/career">Career</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>HELP</h4>
+          <ul>
+            <li><a href="/support">Customer Support</a></li>
+            <li><a href="/delivery">Delivery Details</a></li>
+            <li><a href="/terms">Terms & Conditions</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>FAQ</h4>
+          <ul>
+            <li><a href="/account">Account</a></li>
+            <li><a href="/manage-deliveries">Manage Deliveries</a></li>
+            <li><a href="/orders">Orders</a></li>
+            <li><a href="/payments">Payments</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>RESOURCES</h4>
+          <ul>
+            <li><a href="/ebooks">Free eBooks</a></li>
+            <li><a href="/tutorials">Development Tutorial</a></li>
+            <li><a href="/blog">How to - Blog</a></li>
+            <li><a href="/playlist">Youtube Playlist</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>FitCheckCo. © 2000-2025, All Rights Reserved</p>
+        <div class="payment-methods">
+          <span class="payment-badge"><i class="ri-visa-line"></i> Visa</span>
+          <span class="payment-badge"><i class="ri-mastercard-line"></i> Mastercard</span>
+          <span class="payment-badge"><i class="ri-paypal-line"></i> PayPal</span>
+          <span class="payment-badge"><i class="ri-apple-line"></i> Apple Pay</span>
+          <span class="payment-badge"><i class="ri-google-line"></i> Google Pay</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Brands Animation */
+    .brands-wrapper {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .brands-scroll {
+      display: flex;
+      animation: scroll 20s linear infinite;
+      width: fit-content;
+    }
+
+    @keyframes scroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .brands-scroll:hover {
+      animation-play-state: paused;
+    }
+  </style>
+
+  <script>
+    const API_URL = 'http://localhost:4000';
+
+    // Load products on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProducts();
+    });
+
+    // Load products from API
+    async function loadProducts() {
+      try {
+        const response = await fetch(`${API_URL}/products`);
+        const products = await response.json();
+        
+        displayProducts(products);
+      } catch (error) {
+        console.error('Error loading products:', error);
+        document.getElementById('productsGrid').innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #999;">
+            <i class="ri-error-warning-line" style="font-size: 32px;"></i>
+            <p>Failed to load products. Please try again later.</p>
+          </div>
+        `;
+      }
+    }
+
+    // Display products in grid
+    function displayProducts(products) {
+      const grid = document.getElementById('productsGrid');
+      
+      if (products.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #999;">
+            <i class="ri-shopping-bag-line" style="font-size: 48px;"></i>
+            <p>No products available yet. Check back soon!</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Show only first 4 products for "Top Selling" section
+      const displayProducts = products.slice(0, 4);
+      
+      grid.innerHTML = displayProducts.map(product => `
+        <a href="/views/order-page.html?id=${product.id}" class="product-card">
+          <div class="product-image">
+            <img src="${product.image || '/public/images/products/shirt1.png'}" alt="${product.name}">
+          </div>
+          <div class="product-info">
+            <h3>${product.name}</h3>
+            <div class="product-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-value">5.0/5</span>
+            </div>
+            <div class="product-price">
+              <span class="price-current">$${parseFloat(product.price).toFixed(2)}</span>
+              ${product.stock > 0 ? 
+                `<span class="stock-badge" style="background: #d1fae5; color: #065f46; padding: 4px 8px; border-radius: 4px; font-size: 12px; margin-left: 8px;">In Stock</span>` : 
+                `<span class="stock-badge" style="background: #fee2e2; color: #991b1b; padding: 4px 8px; border-radius: 4px; font-size: 12px; margin-left: 8px;">Out of Stock</span>`
+              }
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    // Newsletter form submission
+    document.getElementById('newsletterForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = e.target.querySelector('input[type="email"]').value;
+      
+      try {
+        const response = await fetch('/api/newsletter/subscribe', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ email })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+          alert('Thank you for subscribing! Check your email for your discount code.');
+          e.target.reset();
+        } else {
+          alert(data.message || 'Subscription failed. Please try again.');
+        }
+      } catch (error) {
+        console.error('Newsletter subscription error:', error);
+        alert('An error occurred. Please try again later.');
+      }
+    });
+
+    // Check if user is logged in
+    const user = JSON.parse(localStorage.getItem('user') || 'null');
+    if (user) {
+      const userIcon = document.querySelector('.nav-icons a[href="/login"]');
+      userIcon.href = user.role === 'vendor' ? '/views/vendor-dashboard.html' : '/profile';
+      userIcon.title = `Welcome, ${user.username || user.name}`;
+    }
+  </script>
+</body>
+</html>

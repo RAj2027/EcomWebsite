@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Vendor Signup</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #555;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #5568d3;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 5px;
+      display: none;
+    }
+    .success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .info {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+    pre {
+      background: #f4f4f4;
+      padding: 10px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧪 Test Vendor Signup</h1>
+    
+    <div class="info">
+      <strong>Debug Mode:</strong> This page will show detailed error messages and API responses.
+    </div>
+
+    <form id="testForm">
+      <div class="form-group">
+        <label>Username:</label>
+        <input type="text" id="username" value="Test Vendor" required>
+      </div>
+
+      <div class="form-group">
+        <label>Email:</label>
+        <input type="email" id="email" value="testvendor@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label>Password:</label>
+        <input type="password" id="password" value="vendor123" required>
+      </div>
+
+      <div class="form-group">
+        <label>Role:</label>
+        <select id="role">
+          <option value="customer">Customer</option>
+          <option value="vendor" selected>Vendor</option>
+        </select>
+      </div>
+
+      <button type="submit">Test Signup</button>
+    </form>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('testForm');
+    const resultDiv = document.getElementById('result');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const role = document.getElementById('role').value;
+
+      resultDiv.style.display = 'none';
+      
+      console.log('📤 Sending request:', { username, email, password, role });
+
+      try {
+        const response = await fetch('http://localhost:4000/auth/signup', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ username, email, password, role })
+        });
+
+        const data = await response.json();
+        
+        console.log('📥 Response:', data);
+        console.log('📊 Status:', response.status);
+
+        resultDiv.style.display = 'block';
+        
+        if (data.success) {
+          resultDiv.className = 'result success';
+          resultDiv.innerHTML = `
+            <h3>✅ Success!</h3>
+            <p><strong>Message:</strong> ${data.message}</p>
+            <p><strong>User ID:</strong> ${data.user?.id || 'N/A'}</p>
+            <p><strong>Username:</strong> ${data.user?.username || 'N/A'}</p>
+            <p><strong>Email:</strong> ${data.user?.email || 'N/A'}</p>
+            <p><strong>Role:</strong> ${data.user?.role || 'N/A'}</p>
+            <hr>
+            <p>Now try logging in at: <a href="http://localhost:4000/views/login.html">Login Page</a></p>
+          `;
+        } else {
+          resultDiv.className = 'result error';
+          resultDiv.innerHTML = `
+            <h3>❌ Error</h3>
+            <p><strong>Message:</strong> ${data.message}</p>
+            <p><strong>Status:</strong> ${response.status}</p>
+            <hr>
+            <p><strong>Full Response:</strong></p>
+            <pre>${JSON.stringify(data, null, 2)}</pre>
+          `;
+        }
+      } catch (error) {
+        console.error('❌ Error:', error);
+        
+        resultDiv.style.display = 'block';
+        resultDiv.className = 'result error';
+        resultDiv.innerHTML = `
+          <h3>❌ Network Error</h3>
+          <p><strong>Error:</strong> ${error.message}</p>
+          <hr>
+          <p><strong>Possible causes:</strong></p>
+          <ul>
+            <li>Server is not running (start with: node src/server.js)</li>
+            <li>Wrong port (check if server is on port 4000)</li>
+            <li>CORS issue</li>
+            <li>Network connectivity problem</li>
+          </ul>
+          <p><strong>Check:</strong></p>
+          <ul>
+            <li>Is server running? <a href="http://localhost:4000/api/health" target="_blank">Test Server</a></li>
+            <li>Check browser console (F12) for more details</li>
+          </ul>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>
